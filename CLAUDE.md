@@ -25,7 +25,7 @@ npm run test:e2e     # Run E2E tests (Playwright; reuses the dev server or start
 source venv/bin/activate
 cd scraper
 python main.py       # Run all scrapers
-pytest tests/        # Run tests
+pytest tests/        # Run tests from the REPO ROOT: tests/ is at the root, not in scraper/
 ```
 
 ## Architecture
@@ -112,3 +112,7 @@ Shared components (each ships its own CSS, don't use their classes without impor
 - **CSS**: no CSS-in-JS, no UI framework. Only CSS modules or plain `.css` files
 - **Unit/integration tests**: `*.test.ts/tsx` files in `frontend/src/test/` (Jest + RTL)
 - **E2E tests**: `*.spec.ts` files in `frontend/tests/` (Playwright); Supabase calls are intercepted with mocks, no backend needed
+
+## Development workflow
+
+Feature work follows the pipeline in `.claude/`: `/feature <requirement>` runs spec, impact analysis, plan, tests, implementation, QA, security review and PR, stopping at each approval gate. Rules live in `.claude/rules/` (general principles in `.claude/rules/general/`, project rules per area). Agents never merge or push without approval.

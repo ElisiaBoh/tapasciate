@@ -66,5 +66,7 @@ dmypy.json
 .env
 .env.local
 
-# Claude Code
-.claude/
+# Claude Code: shared config is versioned; only personal files are ignored
+.claude/settings.local.json
+.claude/worktrees/
+.claude/agent-memory/
