@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import type { KeyboardEvent } from 'react'
 
-const FOCUSABLE = 'a[href], button:not(:disabled)'
+const FOCUSABLE = 'a[href], button:not(:disabled), input:not(:disabled), textarea:not(:disabled), select:not(:disabled)'
 
 export function useModal(onClose: () => void) {
   const containerRef = useRef<HTMLDivElement>(null)
