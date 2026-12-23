@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import SegnalazioneModal from './components/SegnalazioneModal/SegnalazioneModal'
+import { pushDataLayer } from './utils/gtm'
 import { useEvents, useZoneEvents } from './hooks/useEvents'
 import { navigate, useHistoryState, usePathname } from './hooks/useRoute'
 import { useSavedZone } from './hooks/useSavedZone'
@@ -26,9 +28,11 @@ function App() {
   const route = useMemo(() => parseRoute(pathname), [pathname])
   const [period, setPeriod] = useState<Period>('all')
   const [pickerOpen, setPickerOpen] = useState(false)
+  const [segnalazioneOpen, setSegnalazioneOpen] = useState(false)
   const scrolled = useScrolled()
 
   useEffect(() => setPickerOpen(false), [pathname])
+  useEffect(() => setSegnalazioneOpen(false), [pathname])
 
   const eventId = route.kind === 'event' ? route.id : null
   useEffect(() => {
@@ -120,6 +124,18 @@ function App() {
               onSelect={selectZone}
               onClose={() => setPickerOpen(false)}
             />
+          )}
+          {route.kind === 'zone' && route.slugs.length === 0 && (
+            <button
+              type="button"
+              className="segnalazione-trigger"
+              onClick={() => { pushDataLayer('segnalazione_modal_open'); setSegnalazioneOpen(true) }}
+            >
+              Segnala una tapasciata
+            </button>
+          )}
+          {segnalazioneOpen && (
+            <SegnalazioneModal onClose={() => setSegnalazioneOpen(false)} />
           )}
         </>
       )}
