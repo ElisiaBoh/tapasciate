@@ -36,7 +36,9 @@ describe('encodeNetlifyForm', () => {
   it('codifica i caratteri speciali (AC-07)', () => {
     const body = encodeNetlifyForm('test', { field: 'valore con spazi & simboli' })
     expect(body).not.toContain(' ')
-    expect(body).not.toContain('&field=')
+    // The & within the value must be percent-encoded as %26, not literal
+    expect(new URLSearchParams(body).get('field')).toBe('valore con spazi & simboli')
+    expect(body).toContain('%26')
   })
 })
 
